@@ -32,7 +32,7 @@ def schematic(lst):
     for j in lst:
         grid[j[0]][j[1]]="@"
     for h in range(len(grid)):
-        print("".join(grid[h]))
+        print(" ".join(grid[h]))
 
 
 N=n_queens(int(input()))
