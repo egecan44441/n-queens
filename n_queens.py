@@ -13,15 +13,17 @@ def n_queens(N):
         c=id%N
         if r>N-1 or c>N-1:
             return False
-        
-        if is_safe((r,c),lst):
-            lst.append((r,c))
-            result=helper_(remaining-1,(N*r+N),lst)
-            if result!=False:
-                return lst
-            else:
-                lst.pop()
-        return helper_(remaining,id+1,lst)
+        for i in range(id,id+N): 
+            r=i//N
+            c=i%N       
+            if is_safe((r,c),lst):
+                lst.append((r,c))
+                result=helper_(remaining-1,(N*r+N),lst)
+                if result!=False:
+                    return lst
+                else:
+                    lst.pop()
+        return False
     return helper_(N,0) 
 
 def schematic(lst):
